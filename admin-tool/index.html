@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OTTER CLUB 관리자 툴 · manifest.json 빌더</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238b5cf6'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='white'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #07040f;
+    --bg-2: #0d0820;
+    --card: rgba(255, 255, 255, 0.045);
+    --card-solid: #120c26;
+    --border: rgba(139, 92, 246, 0.28);
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --primary: #8b5cf6;
+    --primary-2: #a855f7;
+    --accent: #22d3ee;
+    --pink: #f472b6;
+    --text: #f4f1ff;
+    --muted: #a79fc4;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --danger: #fb7185;
+    --radius: 18px;
+    --font: 'Pretendard', 'Noto Sans CJK KR', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Code', 'Noto Sans Mono CJK KR', 'Consolas', 'Liberation Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(900px 520px at 8% -10%, rgba(139, 92, 246, 0.28), transparent 62%),
+      radial-gradient(760px 480px at 102% 4%, rgba(34, 211, 238, 0.16), transparent 60%),
+      radial-gradient(700px 520px at 60% 115%, rgba(244, 114, 182, 0.13), transparent 62%),
+      var(--bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { max-width: 1480px; margin: 0 auto; padding: 22px 28px 30px; }
+
+  /* ---------- header ---------- */
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    margin-bottom: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand .logo {
+    width: 52px; height: 52px; border-radius: 15px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7 55%, #22d3ee);
+    display: grid; place-items: center;
+    box-shadow: 0 0 26px rgba(139, 92, 246, 0.55), inset 0 0 0 1px rgba(255,255,255,0.22);
+    flex: none;
+  }
+  .brand h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; font-weight: 800; }
+  .brand h1 em { font-style: normal; background: linear-gradient(90deg, #c4b5fd, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 13px; border-radius: 999px; font-size: 12px; color: var(--muted);
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border-soft);
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  button {
+    font-family: var(--font); cursor: pointer; border: none; outline: none;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+    color: var(--text); background: rgba(255,255,255,0.06); border: 1px solid var(--border-soft);
+    transition: transform .12s ease, background .15s ease, box-shadow .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+  .btn:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+  .btn.primary {
+    background: linear-gradient(135deg, #7c3aed, #a855f7 60%, #c026d3);
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 10px 26px rgba(139, 92, 246, 0.4), inset 0 1px 0 rgba(255,255,255,0.24);
+  }
+  .btn.primary:hover { box-shadow: 0 14px 32px rgba(139, 92, 246, 0.55); }
+  .btn.accent { background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.4); color: #a5f3fc; }
+  .btn.ghost { background: transparent; }
+  .btn.sm { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; }
+
+  /* ---------- layout ---------- */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 18px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; backdrop-filter: blur(14px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255,255,255,0.06);
+    min-width: 0;
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .card-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .step-no {
+    width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; flex: none;
+    font-size: 12px; font-weight: 800; color: #0b0618;
+    background: linear-gradient(135deg, #22d3ee, #a5b4fc);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+  }
+  .card-sub { font-size: 12px; color: var(--muted); }
+
+  /* ---------- form ---------- */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 13px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field.span-2 { grid-column: span 2; }
+  .field label { font-size: 11.5px; font-weight: 700; color: #c8c0e4; letter-spacing: .01em; display: flex; align-items: center; gap: 6px; }
+  .field label .hint { font-weight: 500; color: #7f76a0; }
+  .field input, .field select, .field textarea {
+    width: 100%; font-family: var(--font); font-size: 13px; color: var(--text);
+    background: rgba(8, 5, 20, 0.72); border: 1px solid var(--border-soft);
+    border-radius: 10px; padding: 9px 11px; outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: rgba(139, 92, 246, 0.75); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+  }
+  .field textarea { resize: vertical; min-height: 54px; line-height: 1.5; }
+  .field select option { background: #140d2b; }
+  .row-3 { display: grid; grid-template-columns: 1.1fr 2fr 1fr; gap: 11px; }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .seg button {
+    padding: 8px 6px; border-radius: 9px; font-size: 12px; font-weight: 700; color: var(--muted);
+    background: rgba(255,255,255,0.035); border: 1px solid var(--border-soft);
+  }
+  .seg button.on { color: #fff; background: linear-gradient(135deg, rgba(124,58,237,.85), rgba(168,85,247,.75)); border-color: rgba(196,181,253,.5); box-shadow: 0 0 16px rgba(139,92,246,.35); }
+
+  /* ---------- dropzone ---------- */
+  .drop {
+    border: 1.5px dashed rgba(139, 92, 246, 0.5); border-radius: 14px;
+    padding: 18px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer;
+    background: radial-gradient(420px 120px at 20% 0%, rgba(139,92,246,.16), transparent 70%), rgba(8,5,20,0.45);
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .drop:hover, .drop.over { border-color: var(--accent); background: rgba(34, 211, 238, 0.07); }
+  .drop .icon {
+    width: 46px; height: 46px; border-radius: 13px; flex: none; display: grid; place-items: center;
+    background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.35);
+  }
+  .drop .t { font-size: 13.5px; font-weight: 700; }
+  .drop .d { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .drop .t code { font-family: var(--mono); font-size: 11.5px; color: #c4b5fd; background: rgba(139,92,246,.15); padding: 1px 5px; border-radius: 5px; }
+  .drop input[type=file] { display: none; }
+
+  .stat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .stat {
+    flex: 1; min-width: 92px; padding: 9px 11px; border-radius: 11px;
+    background: rgba(255,255,255,0.035); border: 1px solid var(--border-soft);
+  }
+  .stat .k { font-size: 10.5px; color: var(--muted); letter-spacing: .02em; }
+  .stat .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .stat .v.c-cyan { color: var(--accent); }
+  .stat .v.c-lime { color: #a3e635; }
+  .stat .v.c-pink { color: #f9a8d4; }
+
+  .file-table-wrap { margin-top: 12px; max-height: 230px; overflow: auto; border-radius: 12px; border: 1px solid var(--border-soft); }
+  table.files { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.files th {
+    position: sticky; top: 0; text-align: left; font-size: 10.5px; letter-spacing: .04em; color: var(--muted); font-weight: 700;
+    padding: 8px 10px; background: #110b25; border-bottom: 1px solid var(--border-soft); z-index: 1;
+  }
+  table.files td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.045); vertical-align: middle; }
+  table.files tr:last-child td { border-bottom: none; }
+  .cat { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  .cat.mod { background: rgba(139, 92, 246, 0.2); color: #d8b4fe; }
+  .cat.config { background: rgba(34, 211, 238, 0.14); color: #a5f3fc; }
+  .cat.resourcepack { background: rgba(52, 211, 153, 0.14); color: #a7f3d0; }
+  .cat.shaderpack { background: rgba(251, 191, 36, 0.14); color: #fde68a; }
+  .cat.other { background: rgba(255,255,255,0.08); color: var(--muted); }
+  .fname { font-family: var(--mono); font-size: 11.5px; color: #e9e5ff; word-break: break-all; }
+  .hash { font-family: var(--mono); font-size: 11px; color: #8b84a8; }
+  .fsize { color: var(--muted); white-space: nowrap; font-size: 11.5px; }
+  .empty { padding: 22px 14px; text-align: center; color: #7f76a0; font-size: 12.5px; }
+
+  /* ---------- preview ---------- */
+  .code-wrap { position: relative; border-radius: 13px; overflow: hidden; border: 1px solid var(--border-soft); background: #0a0618; }
+  .code-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: #120c28; border-bottom: 1px solid var(--border-soft); }
+  .code-bar .dots { display: flex; gap: 6px; }
+  .code-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: #3b2f63; display: block; }
+  .code-bar .dots i:nth-child(1) { background: #fb7185; }
+  .code-bar .dots i:nth-child(2) { background: #fbbf24; }
+  .code-bar .dots i:nth-child(3) { background: #34d399; }
+  .code-bar .path { font-family: var(--mono); font-size: 11.5px; color: #b8aee0; }
+  pre#manifestPreview {
+    margin: 0; padding: 14px 16px; font-family: var(--mono); font-size: 11.8px; line-height: 1.62;
+    color: #d9d3f5; max-height: 430px; overflow: auto; white-space: pre; tab-size: 2;
+  }
+  .j-key { color: #c4b5fd; }
+  .j-str { color: #86efac; }
+  .j-num { color: #fca5a5; }
+  .j-bool { color: #67e8f9; }
+  .j-punc { color: #6f6690; }
+
+  .export-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .export-row .btn { flex: 1; min-width: 150px; }
+  .dist-tree { margin-top: 14px; border-radius: 12px; border: 1px solid var(--border-soft); background: rgba(8,5,20,.5); padding: 11px 13px; font-family: var(--mono); font-size: 11.5px; line-height: 1.75; color: #b9b1d8; max-height: 142px; overflow: auto; }
+  .dist-tree .dir { color: #c4b5fd; font-weight: 700; }
+  .dist-tree .new { color: #22d3ee; }
+  .step-list { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .step-list li { display: flex; gap: 10px; font-size: 12.3px; color: #cfc8e8; line-height: 1.5; }
+  .step-list li .n { flex: none; width: 19px; height: 19px; border-radius: 6px; background: rgba(139,92,246,.22); color: #d8b4fe; font-size: 11px; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
+  .step-list code { font-family: var(--mono); font-size: 11px; background: rgba(139,92,246,.14); color: #d8b4fe; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+
+  /* toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: #1a1236; border: 1px solid rgba(139, 92, 246, 0.5); color: var(--text);
+    padding: 11px 18px; border-radius: 12px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 18px 40px rgba(0,0,0,.5); transition: all .22s ease; z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer.foot { margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; color: #7f76a0; font-size: 11.5px; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <ellipse cx="32" cy="41" rx="16" ry="13.5" fill="#fff" fill-opacity=".95"/>
+          <circle cx="15" cy="25" r="6.4" fill="#fff" fill-opacity=".95"/>
+          <circle cx="26" cy="15" r="6.4" fill="#fff" fill-opacity=".95"/>
+          <circle cx="38" cy="15" r="6.4" fill="#fff" fill-opacity=".95"/>
+          <circle cx="49" cy="25" r="6.4" fill="#fff" fill-opacity=".95"/>
+          <ellipse cx="25" cy="39" rx="2.3" ry="3" fill="#5b21b6"/>
+          <ellipse cx="39" cy="39" rx="2.3" ry="3" fill="#5b21b6"/>
+          <path d="M27.5 46.5c2.7 2.6 6.3 2.6 9 0" stroke="#5b21b6" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>OTTER CLUB <em>관리자 툴</em></h1>
+        <p>모드팩 폴더만 고르면 SHA-256 해시가 들어간 <b>manifest.json</b> 과 <b>dist-modpack/</b> 이 한 번에 만들어집니다</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill"><span class="dot"></span>100% 로컬 처리 · 외부 전송 없음</span>
+      <button class="btn ghost" id="btnDemo" title="스크린샷/테스트용 예시 데이터 채우기">✨ 예시 데이터 채우기</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- ================= LEFT ================= -->
+    <div class="col">
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="step-no">1</span>모드팩 · 서버 정보</div>
+          <div class="card-sub"> loader 값만 바꾸면 Fabric / Forge / NeoForge / Vanilla 자유 전환</div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>모드팩 이름</label>
+            <input id="name" value="OTTER CLUB 코블몬" placeholder="OTTER CLUB 시참" />
+          </div>
+          <div class="field">
+            <label>팩 버전</label>
+            <input id="packVersion" value="1.0.0" placeholder="1.0.0" />
+          </div>
+          <div class="field">
+            <label>마인크래프트 버전</label>
+            <input id="mcVersion" value="1.21.1" placeholder="1.21.1" />
+          </div>
+          <div class="field">
+            <label>로더</label>
+            <select id="loader">
+              <option value="fabric">Fabric</option>
+              <option value="neoforge">NeoForge</option>
+              <option value="forge">Forge</option>
+              <option value="vanilla">Vanilla (모드 없음)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>로더 버전 <span class="hint" id="loaderVersionHint">Fabric Loader</span></label>
+            <input id="loaderVersion" value="0.16.10" placeholder="0.16.10" />
+          </div>
+          <div class="field">
+            <label>Java 버전 <span class="hint">비우면 자동 (17/21/25)</span></label>
+            <input id="javaVersion" value="" placeholder="자동" />
+          </div>
+          <div class="field">
+            <label>서버 주소 (host)</label>
+            <input id="serverHost" value="mc.otterclub.kr" placeholder="mc.example.com" />
+          </div>
+          <div class="field">
+            <label>포트</label>
+            <input id="serverPort" value="25565" type="number" min="1" max="65535" />
+          </div>
+          <div class="field span-2">
+            <label>서버 표시 이름</label>
+            <input id="serverName" value="OTTER CLUB 시참 서버" placeholder="OTTER CLUB 시참 서버" />
+          </div>
+          <div class="field span-2">
+            <label>파일 baseUrl <span class="hint">manifest.json 위치 기준 상대경로 · 파일이 dist-modpack/files 에 있으면 그대로 두세요</span></label>
+            <input id="baseUrl" value="files" />
+          </div>
+          <div class="field span-2">
+            <label>공지 (notice) <span class="hint">런처 상단에 표시</span></label>
+            <textarea id="notice">서버 주소나 모드가 바뀌면 런처를 다시 실행해 주세요. 변경된 파일만 자동으로 받습니다.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="step-no">2</span>모드팩 폴더 선택</div>
+          <div class="card-sub">mods/ · config/ · resourcepacks/ · shaderpacks/ 자동 수집</div>
+        </div>
+        <label class="drop" id="dropzone" for="folderInput">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h9A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-10Z" stroke="#c4b5fd" stroke-width="1.6"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="t">여기를 클릭하거나 폴더를 끌어다 놓으세요</div>
+            <div class="d">마크 인스턴스 폴더 또는 모드팩 폴더를 통째로 선택 → <code>mods/</code> <code>config/</code> <code>resourcepacks/</code> <code>shaderpacks/</code> 안의 파일을 모두 해시합니다</div>
+          </div>
+          <input id="folderInput" type="file" webkitdirectory multiple />
+        </label>
+        <div class="stat-row">
+          <div class="stat"><div class="k">수집 파일</div><div class="v c-cyan" id="statCount">0</div></div>
+          <div class="stat"><div class="k">전체 크기</div><div class="v c-lime" id="statSize">0 MB</div></div>
+          <div class="stat"><div class="k">모드</div><div class="v c-pink" id="statMods">0</div></div>
+          <div class="stat"><div class="k">리소스팩·셰이더</div><div class="v" id="statPacks">0</div></div>
+        </div>
+        <div class="file-table-wrap">
+          <table class="files">
+            <thead><tr><th style="width:84px">종류</th><th>파일 (상대 경로)</th><th style="width:78px">크기</th><th style="width:122px">SHA-256</th></tr></thead>
+            <tbody id="fileBody">
+              <tr><td colspan="4" class="empty">아직 선택한 폴더가 없습니다. 폴더를 선택하면 여기에 파일 목록과 해시가 표시됩니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= RIGHT ================= -->
+    <div class="col">
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="step-no">3</span>manifest.json 미리보기</div>
+          <div style="display:flex; gap:8px">
+            <button class="btn sm ghost" id="btnCopy">📋 복사</button>
+            <button class="btn sm accent" id="btnDownloadManifest">⬇ manifest.json</button>
+          </div>
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="path">dist-modpack/manifest.json</div>
+            <div style="font-size:11px; color:#7f76a0" id="previewMeta">실시간 생성</div>
+          </div>
+          <pre id="manifestPreview">{}</pre>
+        </div>
+        <div class="export-row">
+          <button class="btn primary" id="btnDownloadZip" disabled>⬇ dist-modpack.zip 다운로드</button>
+          <button class="btn" id="btnDownloadGuide" disabled>📄 업로드 안내 README</button>
+        </div>
+        <div class="dist-tree" id="distTree">
+          <div><span class="dir">dist-modpack/</span></div>
+          <div>├─ <span class="new">manifest.json</span></div>
+          <div>├─ README-UPLOAD.md</div>
+          <div>└─ <span class="dir">files/</span> ─ mods/ · config/ · resourcepacks/ · shaderpacks/</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="step-no">4</span>GitHub 업로드 & 배포 순서</div>
+          <div class="card-sub">무료 · 1분 완료</div>
+        </div>
+        <ol class="step-list">
+          <li><span class="n">1</span><div>만들어진 <code>dist-modpack.zip</code> 을 풀어 GitHub 저장소 루트의 <code>dist-modpack/</code> 에 올립니다.</div></li>
+          <li><span class="n">2</span><div>저장소 <b>Settings → Pages</b> 에서 <code>main</code> 브랜치 <code>/ (root)</code> 를 활성화하면 <code>https://아이디.github.io/저장소/dist-modpack/manifest.json</code> 이 매니페스트 주소가 됩니다.</div></li>
+          <li><span class="n">3</span><div>런처의 <code>config/launcher.config.json</code> → <code>manifestUrl</code> 에 위 주소를 넣고, 시청자용 <code>.exe</code> 는 태그 <code>v1.0.0</code> 푸시로 자동 빌드됩니다.</div></li>
+          <li><span class="n">4</span><div>모드 추가/서버 변경 때는 이 툴로 다시 만들어 <code>manifest.json</code> 과 <code>files/</code> 만 덮어쓰면 끝. 시청자 런처가 해시를 비교해 바뀐 파일만 받고 구버전 파일은 자동 삭제합니다.</div></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>OTTER CLUB Admin Tool v1.0.0 · 브라우저에서만 동작하며 파일은 어디에도 업로드되지 않습니다</span>
+    <span>CLI: <code style="font-family:var(--mono)">node admin-tool/cli.js --src &lt;모드팩폴더&gt; --out dist-modpack --zip dist-modpack.zip</code></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./manifest-builder.js"></script>
+<script>
+(function () {
+  'use strict';
+  const MB = window.OtterManifestBuilder;
+  const $ = (id) => document.getElementById(id);
+  const state = { files: [], built: null };
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function getOptions() {
+    return {
+      name: $('name').value.trim(),
+      packVersion: $('packVersion').value.trim() || '1.0.0',
+      mcVersion: $('mcVersion').value.trim(),
+      loader: $('loader').value,
+      loaderVersion: $('loaderVersion').value.trim(),
+      javaVersion: $('javaVersion').value.trim() ? Number($('javaVersion').value.trim()) : undefined,
+      serverHost: $('serverHost').value.trim(),
+      serverPort: Number($('serverPort').value) || 25565,
+      serverName: $('serverName').value.trim(),
+      baseUrl: $('baseUrl').value.trim() || 'files',
+      notice: $('notice').value.trim()
+    };
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function highlightJson(json) {
+    return escapeHtml(json).replace(/("(\\.|[^"\\])*")(\s*:)?|(\b-?\d+(\.\d+)?\b)|\b(true|false|null)\b/g, (m, str, _e, colon, num, _d, bool) => {
+      if (str) return colon ? '<span class="j-key">' + str + '</span><span class="j-punc">' + colon + '</span>' : '<span class="j-str">' + str + '</span>';
+      if (num) return '<span class="j-num">' + num + '</span>';
+      if (bool) return '<span class="j-bool">' + bool + '</span>';
+      return m;
+    });
+  }
+
+  function fmtSize(bytes) {
+    if (bytes >= 1024 * 1024 * 1024) return (bytes / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+    if (bytes >= 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+    if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return bytes + ' B';
+  }
+
+  function renderFiles(files) {
+    const body = $('fileBody');
+    if (!files.length) {
+      body.innerHTML = '<tr><td colspan="4" class="empty">아직 선택한 폴더가 없습니다. 폴더를 선택하면 여기에 파일 목록과 해시가 표시됩니다.</td></tr>';
+      return;
+    }
+    body.innerHTML = files.map((f) => `
+      <tr>
+        <td><span class="cat ${f.category}">${f.category}</span></td>
+        <td class="fname">${escapeHtml(f.path)}</td>
+        <td class="fsize">${fmtSize(f.size)}</td>
+        <td class="hash">${f.sha256.slice(0, 10)}…</td>
+      </tr>`).join('');
+  }
+
+  function renderStats(files) {
+    const total = files.reduce((s, f) => s + f.size, 0);
+    $('statCount').textContent = files.length;
+    $('statSize').textContent = fmtSize(total);
+    $('statMods').textContent = files.filter((f) => f.category === 'mod').length;
+    $('statPacks').textContent = files.filter((f) => f.category === 'resourcepack' || f.category === 'shaderpack').length;
+  }
+
+  function renderDistTree(manifest, files) {
+    const groups = {};
+    for (const f of files) {
+      const top = f.path.split('/')[0];
+      groups[top] = (groups[top] || 0) + 1;
+    }
+    const tops = Object.keys(groups);
+    let html = '<div><span class="dir">dist-modpack/</span></div>';
+    html += '<div>├─ <span class="new">manifest.json</span> <span class="hash">(' + (files.length) + '개 파일, ' + fmtSize(files.reduce((s, f) => s + f.size, 0)) + ')</span></div>';
+    html += '<div>├─ README-UPLOAD.md</div>';
+    html += '<div>└─ <span class="dir">files/</span></div>';
+    tops.forEach((t, i) => {
+      const branch = i === tops.length - 1 ? '&nbsp;&nbsp;&nbsp;└─' : '&nbsp;&nbsp;&nbsp;├─';
+      html += '<div>' + branch + ' <span class="dir">' + escapeHtml(t) + '/</span> <span class="hash">' + groups[t] + '개</span></div>';
+    });
+    if (!tops.length) html += '<div>&nbsp;&nbsp;&nbsp;└─ <span class="hash">(폴더를 선택하면 파일이 채워집니다)</span></div>';
+    $('distTree').innerHTML = html;
+  }
+
+  async function rebuild() {
+    const opts = getOptions();
+    let built;
+    try {
+      if (state.files.length > 0) {
+        built = await MB.buildFromData(state.files, opts);
+      } else {
+        const manifest = MB.buildManifest(opts, []);
+        built = { manifest, files: [] };
+      }
+    } catch (err) {
+      $('previewMeta').textContent = '입력 확인 필요';
+      $('manifestPreview').textContent = '⚠ ' + (err && err.message ? err.message : String(err));
+      return;
+    }
+    state.built = built;
+    const json = MB.formatManifest(built.manifest);
+    $('manifestPreview').innerHTML = highlightJson(json);
+    const m = built.manifest;
+    $('previewMeta').textContent = 'MC ' + m.minecraft.version + ' · ' + m.minecraft.loader + ' · ' + m.files.items.length + ' files';
+    renderFiles(built.files);
+    renderStats(built.files);
+    renderDistTree(built.manifest, built.files);
+    $('btnDownloadZip').disabled = built.files.length === 0;
+    $('btnDownloadGuide').disabled = built.files.length === 0;
+  }
+
+  function readFileEntry(file) {
+    return new Promise((resolve, reject) => {
+      file.arrayBuffer().then((buf) => resolve({
+        path: file.webkitRelativePath || file.name,
+        data: new Uint8Array(buf)
+      })).catch(reject);
+    });
+  }
+
+  async function handleFileList(fileList) {
+    const files = Array.from(fileList).filter((f) => !MB.isIgnoredPath(f.name));
+    if (!files.length) { toast('선택한 폴더에 파일이 없습니다.'); return; }
+    const entries = [];
+    for (const f of files) {
+      try { entries.push(await readFileEntry(f)); } catch (e) { /* skip unreadable */ }
+    }
+    // managedDirs 외 파일 제외
+    const prepared = MB.prepareEntries(entries, { managedDirs: MB.MANAGED_DIRS });
+    if (!prepared.length) {
+      toast('mods/ · config/ · resourcepacks/ · shaderpacks/ 폴더가 있는 모드팩 폴더를 선택해 주세요.');
+      return;
+    }
+    state.files = entries;
+    await rebuild();
+    toast(prepared.length + '개 파일을 읽어 해시를 계산했습니다.');
+  }
+
+  // 폴더 드래그&드롭
+  async function walkEntry(entry, prefix, out) {
+    if (entry.isFile) {
+      await new Promise((resolve) => entry.file(async (file) => {
+        try {
+          const buf = await file.arrayBuffer();
+          out.push({ path: prefix + entry.name, data: new Uint8Array(buf) });
+        } catch (e) {}
+        resolve();
+      }, resolve));
+    } else if (entry.isDirectory) {
+      const reader = entry.createReader();
+      const readAll = () => new Promise((resolve) => {
+        const batch = [];
+        const read = () => reader.readEntries(async (entries) => {
+          if (!entries.length) {
+            for (const e of batch) await walkEntry(e, prefix + entry.name + '/', out);
+            resolve();
+          } else {
+            batch.push(...entries);
+            read();
+          }
+        }, () => resolve());
+        read();
+      });
+      await readAll();
+    }
+  }
+
+  async function handleDrop(dt) {
+    const items = Array.from(dt.items || []);
+    const out = [];
+    for (const item of items) {
+      const entry = item.webkitGetAsEntry && item.webkitGetAsEntry();
+      if (entry) await walkEntry(entry, '', out);
+    }
+    if (!out.length) return;
+    state.files = out;
+    await rebuild();
+    toast(out.length + '개 파일을 읽어 해시를 계산했습니다.');
+  }
+
+  function download(filename, data, mime) {
+    const blob = data instanceof Blob ? data : new Blob([data], { type: mime || 'application/octet-stream' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  function bindEvents() {
+    ['name', 'packVersion', 'mcVersion', 'loader', 'loaderVersion', 'javaVersion', 'serverHost', 'serverPort', 'serverName', 'baseUrl', 'notice']
+      .forEach((id) => $(id).addEventListener('input', () => { updateLoaderHint(); rebuild(); }));
+    $('loader').addEventListener('change', () => { updateLoaderHint(); rebuild(); });
+
+    $('folderInput').addEventListener('change', (e) => handleFileList(e.target.files));
+
+    const dz = $('dropzone');
+    ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
+    dz.addEventListener('drop', (e) => { if (e.dataTransfer) handleDrop(e.dataTransfer); });
+
+    $('btnCopy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('manifestPreview').textContent);
+        toast('manifest.json 을 클립보드에 복사했습니다.');
+      } catch (e) {
+        toast('복사 권한이 없어 미리보기에서 직접 선택해 복사해 주세요.');
+      }
+    });
+    $('btnDownloadManifest').addEventListener('click', () => {
+      if (!state.built) return;
+      download('manifest.json', MB.formatManifest(state.built.manifest), 'application/json');
+      toast('manifest.json 다운로드 시작');
+    });
+    $('btnDownloadZip').addEventListener('click', () => {
+      if (!state.built || !state.built.files.length) return;
+      const entries = MB.buildDistEntries(state.built.manifest, state.built.files)
+        .map((e) => ({ path: 'dist-modpack/' + e.path, data: e.data }));
+      const zip = MB.makeZip(entries);
+      download('dist-modpack.zip', zip, 'application/zip');
+      toast('dist-modpack.zip 다운로드 시작 (' + fmtSize(zip.length) + ')');
+    });
+    $('btnDownloadGuide').addEventListener('click', () => {
+      if (!state.built) return;
+      download('README-UPLOAD.md', MB.buildUploadGuide(state.built.manifest), 'text/markdown');
+    });
+
+    $('btnDemo').addEventListener('click', async () => {
+      // 예시 데이터: 실제 모드팩처럼 보이는 가짜 파일 (해시는 실제로 계산됨)
+      $('name').value = 'OTTER CLUB 코블몬';
+      $('packVersion').value = '1.0.0';
+      $('mcVersion').value = '1.21.1';
+      $('loader').value = 'fabric';
+      $('loaderVersion').value = '0.16.10';
+      $('serverHost').value = 'mc.otterclub.kr';
+      $('serverPort').value = '25565';
+      $('serverName').value = 'OTTER CLUB 시참 서버';
+      $('baseUrl').value = 'files';
+      $('notice').value = '서버 주소나 모드가 바뀌면 런처를 다시 실행해 주세요. 변경된 파일만 자동으로 받습니다.';
+      const demo = [
+        ['my-pack/mods/cobblemon-fabric-1.6.1+1.21.1.jar', 42311890],
+        ['my-pack/mods/fabric-api-0.115.0+1.21.1.jar', 2150344],
+        ['my-pack/mods/architectury-13.0.6-fabric.jar', 612880],
+        ['my-pack/mods/cloth-config-15.0.140-fabric.jar', 1342280],
+        ['my-pack/mods/jade-15.9.3+fabric.jar', 718442],
+        ['my-pack/mods/sodium-fabric-0.6.5+mc1.21.1.jar', 1952400],
+        ['my-pack/mods/iris-fabric-1.8.0+mc1.21.1.jar', 2050432],
+        ['my-pack/config/cobblemon.json', 18422],
+        ['my-pack/config/otterclub-server.toml', 3120],
+        ['my-pack/resourcepacks/otterclub-pack.zip', 8422110],
+        ['my-pack/shaderpacks/ComplementaryReimagined_r5.3.zip', 9430112]
+      ];
+      state.files = demo.map(([p, size], i) => {
+        const data = new Uint8Array(Math.min(size, 8192));
+        for (let k = 0; k < data.length; k++) data[k] = (k * 31 + i * 17) & 0xff;
+        return { path: p, data };
+      });
+      await rebuild();
+      toast('예시 데이터로 manifest.json 을 만들었습니다 (해시는 실제 계산).');
+    });
+  }
+
+  function updateLoaderHint() {
+    const map = { fabric: 'Fabric Loader (예: 0.16.10)', forge: 'Forge (예: 47.2.0)', neoforge: 'NeoForge (예: 21.1.77)', vanilla: '필요 없음' };
+    $('loaderVersionHint').textContent = map[$('loader').value] || '';
+    $('loaderVersion').disabled = $('loader').value === 'vanilla';
+  }
+
+  bindEvents();
+  updateLoaderHint();
+  rebuild();
+})();
+</script>
+</body>
+</html>

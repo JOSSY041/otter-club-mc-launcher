@@ -1,0 +1,12 @@
+{
+  "appName": "OTTER CLUB",
+  "windowTitle": "OTTER CLUB Launcher",
+  "theme": { "primary": "#8b5cf6", "accent": "#22d3ee", "pink": "#f472b6", "background": "#0a0612" },
+  "manifestUrl": "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/otter-club-mc-launcher/main/dist-modpack/manifest.json",
+  "azureClientId": "YOUR_AZURE_APPLICATION_CLIENT_ID",
+  "allowOfflineTest": true,
+  "autoUpdate": true,
+  "defaultRamMb": 4096,
+  "maxRamMb": 16384,
+  "discordUrl": ""
+}

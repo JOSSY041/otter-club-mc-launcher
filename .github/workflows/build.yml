@@ -1,0 +1,64 @@
+name: Build Windows Launcher
+
+# v1.0.0 같은 태그를 푸시하면 Windows 설치 파일(.exe) + 포터블 버전이 자동 빌드되어
+# GitHub Releases 에 업로드됩니다. Actions 탭에서 수동 실행(workflow_dispatch)도 가능합니다.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck + unit tests
+        run: npm test
+
+      - name: Point electron-builder to this repository (auto-update)
+        shell: bash
+        run: |
+          node -e "const fs=require('fs');const p=require('./package.json');const [owner,repo]=process.env.GITHUB_REPOSITORY.split('/');p.repository={type:'git',url:'https://github.com/'+owner+'/'+repo+'.git'};p.build.publish=[{provider:'github',owner,repo}];fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');"
+
+      - name: Build Windows installer (NSIS) + portable
+        run: npx electron-builder --win --publish never
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: otter-club-launcher-windows
+          path: |
+            dist-release/*.exe
+            dist-release/latest.yml
+            dist-release/*.blockmap
+          if-no-files-found: error
+
+      - name: Create GitHub Release (.exe upload)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist-release/OTTER-CLUB-Launcher-*-Setup.exe
+            dist-release/OTTER-CLUB-Launcher-*-Portable.exe
+            dist-release/latest.yml
+            dist-release/*.blockmap
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "name": "OTTER CLUB 코블몬",
+  "id": "otter-club-cobblemon",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-22T12:00:00.000Z",
+  "minecraft": {
+    "version": "1.21.1",
+    "loader": "fabric",
+    "loaderVersion": "0.16.10"
+  },
+  "server": {
+    "host": "mc.otterclub.kr",
+    "port": 25565,
+    "name": "OTTER CLUB 시참 서버",
+    "description": "🦦 수달과 함께하는 시참 서버 — 매일 밤 10시 오픈!"
+  },
+  "files": {
+    "baseUrl": "files",
+    "items": [
+      {
+        "path": "mods/architectury-13.0.6-fabric.jar",
+        "sha256": "95a4696e599fa8343b9f9fa14c54d2db2f413013abb1b8f7aa54cc144b0358bc",
+        "size": 612880,
+        "category": "mod"
+      },
+      {
+        "path": "mods/cloth-config-15.0.140-fabric.jar",
+        "sha256": "6e5c8f8cd08a85d24b6f66735be50ffc483873e16a1932fbcaebc6926020a6c2",
+        "size": 1342280,
+        "category": "mod"
+      },
+      {
+        "path": "mods/cobblemon-fabric-1.6.1+1.21.1.jar",
+        "sha256": "71e5575681f8355a30da7e3ccea8d09f04211b52f48a100b7f17cf50f2c58cd7",
+        "size": 42311890,
+        "category": "mod"
+      },
+      {
+        "path": "mods/fabric-api-0.115.0+1.21.1.jar",
+        "sha256": "f6087e6fdceb469b5425f8cf63f7c24b62dfe6cadbed912dc2b6dc1a21067571",
+        "size": 2150344,
+        "category": "mod"
+      },
+      {
+        "path": "mods/iris-fabric-1.8.0+mc1.21.1.jar",
+        "sha256": "8d4793bbdc7bd95cae8205516c004523980f5836473b2f559f17f938dd55fde2",
+        "size": 2050432,
+        "category": "mod"
+      },
+      {
+        "path": "mods/jade-15.9.3+fabric.jar",
+        "sha256": "bcab3302715ffa823d99848340459287283203f046b7bd97915104fddef87d8f",
+        "size": 718442,
+        "category": "mod"
+      },
+      {
+        "path": "mods/lithium-fabric-0.14.3+mc1.21.1.jar",
+        "sha256": "fb8f9cd0838c474d6c4e909c070dd51ffa2eba650d1ff8ee133738e7ef9aff4d",
+        "size": 661211,
+        "category": "mod"
+      },
+      {
+        "path": "mods/sodium-fabric-0.6.5+mc1.21.1.jar",
+        "sha256": "2f2a7fa5f8859a499b22eefd769b5cd9bfbafac598fd0d34813d36aba7b2116a",
+        "size": 1952400,
+        "category": "mod"
+      },
+      {
+        "path": "config/cobblemon/main.json",
+        "sha256": "7c5de1af5b43077ccf0c46f238193429e51ddb311f48d2d15f2dc826e70a3ef9",
+        "size": 18422,
+        "category": "config"
+      },
+      {
+        "path": "config/otterclub-server.toml",
+        "sha256": "c0185cfc86d9037307b07c3ea4ede3256c801ce91d133c73736ef826bde50cf1",
+        "size": 3120,
+        "category": "config"
+      },
+      {
+        "path": "resourcepacks/otterclub-pack.zip",
+        "sha256": "eab494a1b9030fa1d9d1f60a27872c678da065f38302c722cee02597bfe82300",
+        "size": 8422110,
+        "category": "resourcepack"
+      },
+      {
+        "path": "shaderpacks/ComplementaryReimagined_r5.3.zip",
+        "sha256": "dbd07d46615e99d7f17707b4c046646549ecf6b73b713c4a6d1dfc58611d180c",
+        "size": 9430112,
+        "category": "shaderpack"
+      }
+    ]
+  },
+  "managedDirs": [
+    "mods",
+    "config",
+    "resourcepacks",
+    "shaderpacks"
+  ],
+  "delete": [],
+  "news": [
+    {
+      "id": "open-2026-12-23",
+      "title": "🎉 OTTER CLUB 코블몬 시참 오픈!",
+      "body": "런처에서 게임 시작 버튼 한 번만 누르면 서버로 자동 접속됩니다. 매일 밤 10시 함께해요!",
+      "date": "2026-12-22",
+      "tag": "공지",
+      "pinned": true
+    },
+    {
+      "id": "mods-1-0-0",
+      "title": "모드팩 v1.0.0 업데이트",
+      "body": "코블몬 1.6.1 + Sodium / Iris 최적화 모드 적용 · 구버전 모드는 실행 시 자동 삭제됩니다.",
+      "date": "2026-12-21",
+      "tag": "업데이트",
+      "pinned": false
+    },
+    {
+      "id": "event-xmas",
+      "title": "🎄 크리스마스 이벤트 안내",
+      "body": "12/24~12/26 접속하면 한정 스타팅 포켓몬을 드려요. 자세한 내용은 디스코드 공지를 확인하세요.",
+      "date": "2026-12-20",
+      "tag": "이벤트",
+      "pinned": false
+    }
+  ],
+  "notice": "서버 주소나 모드가 바뀌면 런처를 다시 실행해 주세요. 변경된 파일만 자동으로 받고, 구버전 파일은 자동 삭제됩니다."
+}
