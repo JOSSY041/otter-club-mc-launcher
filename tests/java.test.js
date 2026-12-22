@@ -148,7 +148,7 @@ test('candidateJavaPatterns / expandGlob / findJavaInDir', () => {
     const patterns = candidateJavaPatterns({ platform: process.platform, env: { HOME: tmp }, runtimeDir: tmp });
     assert.ok(patterns.some((p) => p.includes('jdk-*')));
     const expanded = expandGlob(path.join(tmp, 'jdk-*', 'bin', exe));
-    assert.deepEqual(expanded, [path.join(nested, exe)]);
+    assert.deepEqual(expanded.map((p) => path.normalize(p)), [path.normalize(path.join(nested, exe))]);
 
     // 압축 해제 직후(jdk-21.0.9+2 폴더 하나만 있는 경우)와 바로 bin 이 있는 경우 모두 감지
     assert.equal(findJavaInDir(tmp, process.platform), path.join(nested, exe));
