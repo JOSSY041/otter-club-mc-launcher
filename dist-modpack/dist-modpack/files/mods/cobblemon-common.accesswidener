@@ -1,0 +1,124 @@
+accessWidener	v2	intermediary
+transitive-accessible	method	net/minecraft/class_922	method_4046	(Lnet/minecraft/class_3887;)Z
+transitive-accessible	field	net/minecraft/class_1297	field_6032	Lnet/minecraft/class_2940;
+transitive-accessible	method	net/minecraft/class_1657	method_7273	(Lnet/minecraft/class_2487;)V
+transitive-accessible	method	net/minecraft/class_1657	method_7345	(Lnet/minecraft/class_2487;)V
+transitive-accessible	method	net/minecraft/class_1657	method_7296	(Lnet/minecraft/class_2487;)V
+transitive-accessible	method	net/minecraft/class_1657	method_7356	()Lnet/minecraft/class_2487;
+transitive-accessible	method	net/minecraft/class_1657	method_7308	()Lnet/minecraft/class_2487;
+transitive-accessible	method	net/minecraft/class_5619	method_32173	(Lnet/minecraft/class_1299;Lnet/minecraft/class_5617;)V
+transitive-accessible	field	net/minecraft/class_310	field_1760	Lnet/minecraft/class_325;
+transitive-accessible	field	net/minecraft/class_630	field_3661	Ljava/util/Map;
+transitive-accessible	field	net/minecraft/class_630	field_3663	Ljava/util/List;
+transitive-accessible	field	net/minecraft/class_5607	field_27723	Lnet/minecraft/class_5609;
+transitive-accessible	field	net/minecraft/class_5610	field_27728	Ljava/util/List;
+transitive-accessible	field	net/minecraft/class_5610	field_27729	Lnet/minecraft/class_5603;
+transitive-accessible	field	net/minecraft/class_5610	field_27730	Ljava/util/Map;
+transitive-accessible	field	net/minecraft/class_5604	field_27709	Lorg/joml/Vector3f;
+transitive-accessible	field	net/minecraft/class_5604	field_27710	Lorg/joml/Vector3f;
+transitive-accessible	field	net/minecraft/class_5604	field_27713	Lnet/minecraft/class_5611;
+transitive-accessible	field	net/minecraft/class_5604	field_27714	Lnet/minecraft/class_5611;
+transitive-accessible	field	net/minecraft/class_5604	field_27711	Lnet/minecraft/class_5605;
+transitive-accessible	field	net/minecraft/class_5605	field_27716	F
+transitive-accessible	field	net/minecraft/class_5605	field_27717	F
+transitive-accessible	field	net/minecraft/class_5605	field_27718	F
+transitive-extendable	method	net/minecraft/class_1309	method_6094	()Z
+accessible	method	net/minecraft/class_1297	method_18795	(Lnet/minecraft/class_243;FF)Lnet/minecraft/class_243;
+transitive-extendable	class	net/minecraft/class_8813
+transitive-accessible	method	net/minecraft/class_2473	<init>	(Lnet/minecraft/class_8813;Lnet/minecraft/class_4970$class_2251;)V
+accessible	method	net/minecraft/class_4970	method_53969	()Lcom/mojang/serialization/MapCodec;
+accessible	method	net/minecraft/class_2604	<init>	(Lnet/minecraft/class_9129;)V
+transitive-accessible	field	net/minecraft/class_1661	field_7543	Ljava/util/List;
+transitive-accessible	method	net/minecraft/class_2397	method_10300	(Lnet/minecraft/class_2680;Lnet/minecraft/class_1936;Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;
+transitive-accessible	method	net/minecraft/class_1408	method_27799	(Lnet/minecraft/class_243;)Z
+transitive-accessible	field	net/minecraft/class_1293	field_5895	I
+transitive-accessible	field	net/minecraft/class_1293	field_5892	Z
+transitive-accessible	method	net/minecraft/class_761	method_3268	(Z)Lnet/minecraft/class_4066;
+transitive-accessible	method	net/minecraft/class_702	method_18834	(Lnet/minecraft/class_2396;Lnet/minecraft/class_702$class_4091;)V
+transitive-accessible	field	net/minecraft/class_702	field_18301	Lnet/minecraft/class_1059;
+transitive-accessible	field	net/minecraft/class_761	field_27740	Lnet/minecraft/class_4604;
+transitive-accessible	class	net/minecraft/class_1921$class_4687
+transitive-accessible	class	net/minecraft/class_1921$class_4688
+transitive-accessible	method	net/minecraft/class_1921	method_24049	(Ljava/lang/String;Lnet/minecraft/class_293;Lnet/minecraft/class_293$class_5596;IZZLnet/minecraft/class_1921$class_4688;)Lnet/minecraft/class_1921$class_4687;
+transitive-accessible	class	net/minecraft/class_4668$class_4685
+transitive-accessible	field	net/minecraft/class_4668	field_38344	Lnet/minecraft/class_4668$class_5942;
+transitive-accessible	field	net/minecraft/class_4668	field_29407	Lnet/minecraft/class_4668$class_5942;
+transitive-accessible	field	net/minecraft/class_4668	field_29406	Lnet/minecraft/class_4668$class_5942;
+transitive-accessible	field	net/minecraft/class_4668	field_29451	Lnet/minecraft/class_4668$class_5942;
+transitive-accessible	class	net/minecraft/class_4668$class_4683
+transitive-accessible	field	net/minecraft/class_4668	field_21370	Lnet/minecraft/class_4668$class_4685;
+transitive-accessible	field	net/minecraft/class_4668	field_21364	Lnet/minecraft/class_4668$class_4685;
+transitive-accessible	class	net/minecraft/class_4668$class_4671
+transitive-accessible	field	net/minecraft/class_4668	field_21344	Lnet/minecraft/class_4668$class_4671;
+transitive-accessible	class	net/minecraft/class_4668$class_4686
+transitive-accessible	field	net/minecraft/class_4668	field_21349	Lnet/minecraft/class_4668$class_4686;
+transitive-accessible	class	net/minecraft/class_4668$class_4679
+transitive-accessible	field	net/minecraft/class_4668	field_21385	Lnet/minecraft/class_4668$class_4679;
+transitive-accessible	field	net/minecraft/class_4668	field_29445	Lnet/minecraft/class_4668$class_5942;
+transitive-accessible	field	net/minecraft/class_4668	field_21383	Lnet/minecraft/class_4668$class_4676;
+transitive-accessible	field	net/minecraft/class_4668	field_21345	Lnet/minecraft/class_4668$class_4671;
+transitive-accessible	field	net/minecraft/class_4668	field_21350	Lnet/minecraft/class_4668$class_4686;
+transitive-accessible	field	net/minecraft/class_4668	field_21346	Lnet/minecraft/class_4668$class_4672;
+transitive-accessible	class	net/minecraft/class_4668$class_4672
+transitive-accessible	field	net/minecraft/class_4668	field_21348	Lnet/minecraft/class_4668$class_4672;
+transitive-accessible	field	net/minecraft/class_4668	field_21368	Lnet/minecraft/class_4668$class_4685;
+transitive-accessible	field	net/minecraft/class_4668	field_21366	Lnet/minecraft/class_4668$class_4685;
+transitive-accessible	class	net/minecraft/class_1845$class_1846
+transitive-accessible	class	net/minecraft/class_9267$class_9268
+accessible	field	net/minecraft/class_8609	field_45013	Lnet/minecraft/class_2535;
+transitive-accessible	method	net/minecraft/class_4719	method_24027	(Lnet/minecraft/class_4719;)Lnet/minecraft/class_4719;
+transitive-accessible	field	com/mojang/blaze3d/systems/RenderSystem	shaderLightDirections	[Lorg/joml/Vector3f;
+transitive-accessible	class	net/minecraft/class_1708$class_1711
+transitive-accessible	class	net/minecraft/class_1959$class_5482
+accessible	field	net/minecraft/class_367	field_45394	Lnet/minecraft/class_2960;
+transitive-accessible	method	net/minecraft/class_4818	method_47020	(Lnet/minecraft/class_1314;)Lnet/minecraft/class_243;
+transitive-accessible	class	net/minecraft/class_3853$class_4165
+transitive-accessible	field	net/minecraft/class_2985	field_41735	Ljava/util/Map;
+transitive-accessible	field	net/minecraft/class_1350	field_6449	F
+transitive-accessible	field	net/minecraft/class_1350	field_6450	F
+transitive-accessible	field	net/minecraft/class_3781	field_24015	Lcom/mojang/datafixers/util/Either;
+transitive-accessible	class	net/minecraft/class_3778$class_4182
+transitive-accessible	class	net/minecraft/class_3778$class_4181
+transitive-accessible	field	net/minecraft/class_3778$class_4181	comp_2017	Lnet/minecraft/class_3790;
+transitive-accessible	method	net/minecraft/class_4075	method_18667	(Lnet/minecraft/class_2960;)Lnet/minecraft/class_1058;
+transitive-accessible	field	net/minecraft/class_4075	field_18230	Lnet/minecraft/class_1059;
+transitive-accessible	field	net/minecraft/class_1059	field_43113	I
+transitive-accessible	field	net/minecraft/class_1059	field_43114	I
+transitive-accessible	class	net/minecraft/class_350$class_351
+transitive-accessible	method	net/minecraft/class_4168	method_19210	(Ljava/lang/String;)Lnet/minecraft/class_4168;
+transitive-accessible	field	net/minecraft/class_630$class_628	field_3649	[Lnet/minecraft/class_630$class_593;
+transitive-accessible	class	net/minecraft/class_630$class_593
+transitive-accessible	method	net/minecraft/class_4168	<init>	(Ljava/lang/String;)V
+transitive-accessible	method	net/minecraft/class_2604	method_55855	(Lnet/minecraft/class_9129;)V
+transitive-accessible	method	net/minecraft/class_5272	method_27879	(Lnet/minecraft/class_1792;Lnet/minecraft/class_2960;Lnet/minecraft/class_6395;)V
+transitive-accessible	method	net/minecraft/class_4149	<init>	(Ljava/util/function/Supplier;)V
+transitive-accessible	method	net/minecraft/class_1297	method_18377	(Lnet/minecraft/class_4050;)Lnet/minecraft/class_4048;
+transitive-extendable	method	net/minecraft/class_1309	method_18377	(Lnet/minecraft/class_4050;)Lnet/minecraft/class_4048;
+transitive-accessible	field	net/minecraft/class_3620	field_16006	[Lnet/minecraft/class_3620;
+transitive-accessible	field	net/minecraft/class_310	field_1764	Lnet/minecraft/class_1060;
+transitive-accessible	class	net/minecraft/class_4668$class_5939
+transitive-accessible	class	net/minecraft/class_4668$class_4676
+transitive-accessible	field	net/minecraft/class_1309	field_6282	Z
+transitive-accessible	field	net/minecraft/class_1297	field_29975	I
+transitive-accessible	field	net/minecraft/class_1297	field_5990	Lnet/minecraft/class_2940;
+transitive-accessible	class	net/minecraft/class_327$class_5232
+transitive-accessible	method	net/minecraft/class_3917	method_17435	(Ljava/lang/String;Lnet/minecraft/class_3917$class_3918;)Lnet/minecraft/class_3917;
+transitive-accessible	class	net/minecraft/class_3917$class_3918
+transitive-accessible	method	net/minecraft/class_3917	<init>	(Lnet/minecraft/class_3917$class_3918;Lnet/minecraft/class_7699;)V
+transitive-accessible	class	net/minecraft/class_3929$class_3930
+transitive-accessible	method	net/minecraft/class_3929	method_17542	(Lnet/minecraft/class_3917;Lnet/minecraft/class_3929$class_3930;)V
+transitive-accessible	method	net/minecraft/class_2960	<init>	(Ljava/lang/String;Ljava/lang/String;)V
+transitive-accessible	field	net/minecraft/class_5411	field_25736	Ljava/util/Map;
+transitive-accessible	class	net/minecraft/class_5411$class_5412
+transitive-accessible	field	net/minecraft/class_507	field_3094	Ljava/util/List;
+accessible	field	net/minecraft/class_507	field_3095	Lnet/minecraft/class_1729;
+accessible	method	net/minecraft/class_5540	method_31610	(Lnet/minecraft/class_1937;Lnet/minecraft/class_243;Lnet/minecraft/class_5819;)V
+transitive-accessible	class	net/minecraft/class_1708$class_1710
+transitive-accessible	class	net/minecraft/class_1708$class_1709
+transitive-accessible	field	net/minecraft/class_3785	field_16680	Lit/unimi/dsi/fastutil/objects/ObjectArrayList;
+transitive-accessible	method	net/minecraft/class_2248	method_33614	(Lnet/minecraft/class_1937;Lnet/minecraft/class_1657;Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V
+transitive-accessible	method	net/minecraft/class_1702	method_59684	(IF)V
+transitive-accessible	method	net/minecraft/class_572	method_29353	(Lnet/minecraft/class_1309;F)V
+transitive-accessible	method	net/minecraft/class_572	method_30154	(Lnet/minecraft/class_1309;)V
+transitive-accessible	method	net/minecraft/class_572	method_30155	(Lnet/minecraft/class_1309;)V
+transitive-accessible	method	net/minecraft/class_2237	method_31618	(Lnet/minecraft/class_2591;Lnet/minecraft/class_2591;Lnet/minecraft/class_5558;)Lnet/minecraft/class_5558;
